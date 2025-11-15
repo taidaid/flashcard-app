@@ -1,10 +1,10 @@
-import React from 'react';
-import { View, Text, StyleSheet, ScrollView } from 'react-native';
-import { useRoute, useNavigation } from '@react-navigation/native';
+import React, { useState } from 'react';
+import { View, Text, StyleSheet, ScrollView, ActivityIndicator } from 'react-native';
+import { useRoute, useNavigation, useFocusEffect } from '@react-navigation/native';
 import { RouteProp } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { RootStackParamList } from '../types';
-import { getDeckById, getCardsByDeckId } from '../utils/dummyData';
+import { RootStackParamList, Deck, Card } from '../types';
+import { getDeckById, getCardsByDeckId } from '../utils/storage';
 import CardListItem from '../components/CardListItem';
 
 type DeckDetailRouteProp = RouteProp<RootStackParamList, 'DeckDetail'>;
@@ -15,12 +15,43 @@ export default function DeckDetailScreen() {
   const navigation = useNavigation<NavigationProp>();
   const { deckId } = route.params;
 
-  const deck = getDeckById(deckId);
-  const cards = getCardsByDeckId(deckId);
+  const [deck, setDeck] = useState<Deck | null>(null);
+  const [cards, setCards] = useState<Card[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  const loadData = async () => {
+    try {
+      setLoading(true);
+      const loadedDeck = await getDeckById(deckId);
+      const loadedCards = await getCardsByDeckId(deckId);
+      setDeck(loadedDeck);
+      setCards(loadedCards);
+    } catch (error) {
+      console.error('Failed to load deck data:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useFocusEffect(
+    React.useCallback(() => {
+      loadData();
+    }, [deckId])
+  );
 
   const handleCardPress = () => {
     navigation.navigate('Study', { deckId });
   };
+
+  if (loading) {
+    return (
+      <View style={styles.container}>
+        <View style={styles.loadingContainer}>
+          <ActivityIndicator size="large" color="#000" />
+        </View>
+      </View>
+    );
+  }
 
   if (!deck) {
     return (
@@ -39,13 +70,19 @@ export default function DeckDetailScreen() {
       )}
       <Text style={styles.sectionTitle}>Cards ({cards.length})</Text>
       <ScrollView style={styles.scrollView} contentContainerStyle={styles.scrollContent}>
-        {cards.map((card) => (
-          <CardListItem
-            key={card.id}
-            card={card}
-            onPress={handleCardPress}
-          />
-        ))}
+        {cards.length === 0 ? (
+          <View style={styles.emptyContainer}>
+            <Text style={styles.emptyText}>No cards in this deck</Text>
+          </View>
+        ) : (
+          cards.map((card) => (
+            <CardListItem
+              key={card.id}
+              card={card}
+              onPress={handleCardPress}
+            />
+          ))
+        )}
       </ScrollView>
     </View>
   );
@@ -94,6 +131,20 @@ const styles = StyleSheet.create({
   errorText: {
     fontSize: 16,
     color: '#ff0000',
+    textAlign: 'center',
+  },
+  loadingContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  emptyContainer: {
+    padding: 20,
+    alignItems: 'center',
+  },
+  emptyText: {
+    fontSize: 14,
+    color: '#999',
     textAlign: 'center',
   },
 });

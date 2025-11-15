@@ -12,9 +12,176 @@ Utilities are helper functions and data that provide common functionality or sha
 
 ## Files
 
+### database.ts
+
+**Purpose**: Manages SQLite database initialization and connection.
+
+**Exports**:
+
+- **`initDatabase(): Promise<SQLite.SQLiteDatabase>`**
+  - Initializes the SQLite database connection
+  - Creates tables if they don't exist (decks, cards)
+  - Sets up indexes for performance
+  - Returns the database instance
+
+- **`getDatabase(): Promise<SQLite.SQLiteDatabase>`**
+  - Returns the database instance (initializes if needed)
+  - Ensures singleton pattern for database connection
+
+- **`closeDatabase(): Promise<void>`**
+  - Closes the database connection
+  - Useful for cleanup or testing
+
+**Database Schema**:
+- `decks` table: id, name, description, createdAt, updatedAt
+- `cards` table: id, front, back, deckId, createdAt, updatedAt
+- Foreign key relationship: cards.deckId → decks.id (CASCADE delete)
+- Index on cards.deckId for faster queries
+
+---
+
+### storage.ts
+
+**Purpose**: Provides CRUD operations for decks and cards using SQLite storage.
+
+**Exports**:
+
+#### Deck Operations
+
+- **`getAllDecks(): Promise<Deck[]>`**
+  - Returns all decks with card counts
+  - Ordered by updatedAt (most recent first)
+  
+  **Usage**:
+  ```typescript
+  import { getAllDecks } from '../utils/storage';
+  
+  const decks = await getAllDecks();
+  ```
+
+- **`getDeckById(deckId: string): Promise<Deck | null>`**
+  - Returns a deck by ID with card count
+  - Returns `null` if not found
+  
+  **Usage**:
+  ```typescript
+  import { getDeckById } from '../utils/storage';
+  
+  const deck = await getDeckById('1');
+  if (deck) {
+    console.log(deck.name);
+  }
+  ```
+
+- **`saveDeck(deck: Deck): Promise<void>`**
+  - Creates or updates a deck (INSERT OR REPLACE)
+  - Automatically handles timestamps
+  
+  **Usage**:
+  ```typescript
+  import { saveDeck } from '../utils/storage';
+  
+  await saveDeck({
+    id: '1',
+    name: 'My Deck',
+    description: 'Description',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  });
+  ```
+
+- **`deleteDeck(deckId: string): Promise<void>`**
+  - Deletes a deck and all its cards (CASCADE)
+  
+  **Usage**:
+  ```typescript
+  import { deleteDeck } from '../utils/storage';
+  
+  await deleteDeck('1');
+  ```
+
+#### Card Operations
+
+- **`getCardsByDeckId(deckId: string): Promise<Card[]>`**
+  - Returns all cards for a specific deck
+  - Ordered by createdAt (oldest first)
+  
+  **Usage**:
+  ```typescript
+  import { getCardsByDeckId } from '../utils/storage';
+  
+  const cards = await getCardsByDeckId('1');
+  ```
+
+- **`getCardById(cardId: string): Promise<Card | null>`**
+  - Returns a card by ID
+  - Returns `null` if not found
+  
+  **Usage**:
+  ```typescript
+  import { getCardById } from '../utils/storage';
+  
+  const card = await getCardById('1');
+  ```
+
+- **`saveCard(card: Card): Promise<void>`**
+  - Creates or updates a card (INSERT OR REPLACE)
+  
+  **Usage**:
+  ```typescript
+  import { saveCard } from '../utils/storage';
+  
+  await saveCard({
+    id: '1',
+    front: 'Question',
+    back: 'Answer',
+    deckId: '1',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  });
+  ```
+
+- **`deleteCard(cardId: string): Promise<void>`**
+  - Deletes a card
+  
+  **Usage**:
+  ```typescript
+  import { deleteCard } from '../utils/storage';
+  
+  await deleteCard('1');
+  ```
+
+- **`deleteCardsByDeckId(deckId: string): Promise<void>`**
+  - Deletes all cards for a deck
+  
+  **Usage**:
+  ```typescript
+  import { deleteCardsByDeckId } from '../utils/storage';
+  
+  await deleteCardsByDeckId('1');
+  ```
+
+---
+
+### seedData.ts
+
+**Purpose**: Seeds the database with initial dummy data on first app launch.
+
+**Exports**:
+
+- **`seedDatabase(): Promise<void>`**
+  - Seeds the database with dummy decks and cards
+  - Only seeds if the database is empty (checks deck count)
+  - Uses data from `dummyData.ts`
+  - Called automatically on app initialization
+
+**Usage**: Automatically called in `App.tsx` on app start. No manual invocation needed.
+
+---
+
 ### dummyData.ts
 
-**Purpose**: Provides dummy data for development and testing purposes.
+**Purpose**: Provides dummy data for development, testing, and initial seeding.
 
 **Exports**:
 
@@ -75,26 +242,37 @@ Utilities are helper functions and data that provide common functionality or sha
 
 ## Usage Examples
 
-### Getting Deck Data
+### Getting Deck Data (Async)
 
 ```typescript
-import { getDeckById, getCardsByDeckId } from '../utils/dummyData';
+import { getDeckById, getCardsByDeckId } from '../utils/storage';
 
 // In a screen component
 const route = useRoute<DeckDetailRouteProp>();
 const { deckId } = route.params;
 
-const deck = getDeckById(deckId);
-const cards = getCardsByDeckId(deckId);
+const deck = await getDeckById(deckId);
+const cards = await getCardsByDeckId(deckId);
 ```
 
-### Displaying All Decks
+### Displaying All Decks (Async)
 
 ```typescript
-import { dummyDecks } from '../utils/dummyData';
+import { getAllDecks } from '../utils/storage';
+import { useState, useEffect } from 'react';
 
 // In HomeScreen
-{dummyDecks.map((deck) => (
+const [decks, setDecks] = useState<Deck[]>([]);
+
+useEffect(() => {
+  const loadDecks = async () => {
+    const loadedDecks = await getAllDecks();
+    setDecks(loadedDecks);
+  };
+  loadDecks();
+}, []);
+
+{decks.map((deck) => (
   <DeckCard key={deck.id} deck={deck} onPress={handlePress} />
 ))}
 ```
@@ -102,11 +280,6 @@ import { dummyDecks } from '../utils/dummyData';
 ## Future Utilities
 
 Potential utility files to add:
-
-### storage.ts
-- Functions for AsyncStorage operations
-- Save/load decks and cards
-- Cache management
 
 ### ankiParser.ts
 - Parse .apkg files
@@ -166,12 +339,26 @@ export function utilityFunction(param1: string): SomeType {
 export const CONSTANT_VALUE = 'value';
 ```
 
-## Migration Path
+## Storage Architecture
 
-When moving from dummy data to real data storage:
+The app uses SQLite for persistent local storage:
 
-1. **Create storage utilities** (`storage.ts`)
-2. **Update screens** to use storage functions instead of dummy data
-3. **Keep dummy data** for development/testing
-4. **Add data migration** utilities if needed
+- **Database**: `anki_app.db` (SQLite database file)
+- **Location**: App's Documents directory (platform-specific)
+- **Initialization**: Database is initialized on app start in `App.tsx`
+- **Seeding**: Initial dummy data is seeded automatically if database is empty
+- **Persistence**: All data persists across app restarts
+
+### Database Location
+
+- **iOS Simulator**: `~/Library/Developer/CoreSimulator/Devices/[DEVICE_ID]/data/Containers/Data/Application/[APP_ID]/Documents/anki_app.db`
+- **Android Emulator**: `/data/data/[PACKAGE_NAME]/databases/anki_app.db`
+- **Physical Devices**: Requires device file explorer or export functionality
+
+### Viewing the Database
+
+You can view the database using:
+- SQLite command line: `sqlite3 anki_app.db`
+- DB Browser for SQLite: https://sqlitebrowser.org/
+- Export functionality (to be implemented)
 

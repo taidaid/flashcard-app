@@ -4,7 +4,7 @@ import { Deck, Card } from '../types';
 export const dummyDecks: Deck[] = [
   {
     id: '1',
-    name: 'Spanish Vocabulary',
+    name: 'Spanish VocabularyA',
     description: 'Common Spanish words and phrases',
     createdAt: new Date('2024-01-15'),
     updatedAt: new Date('2024-01-20'),

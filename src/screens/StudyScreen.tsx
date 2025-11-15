@@ -1,9 +1,9 @@
-import React from 'react';
-import { View, Text, StyleSheet, ScrollView } from 'react-native';
-import { useRoute } from '@react-navigation/native';
+import React, { useState } from 'react';
+import { View, Text, StyleSheet, ScrollView, ActivityIndicator } from 'react-native';
+import { useRoute, useFocusEffect } from '@react-navigation/native';
 import { RouteProp } from '@react-navigation/native';
-import { RootStackParamList } from '../types';
-import { getDeckById, getCardsByDeckId } from '../utils/dummyData';
+import { RootStackParamList, Deck, Card } from '../types';
+import { getDeckById, getCardsByDeckId } from '../utils/storage';
 
 type StudyRouteProp = RouteProp<RootStackParamList, 'Study'>;
 
@@ -11,8 +11,39 @@ export default function StudyScreen() {
   const route = useRoute<StudyRouteProp>();
   const { deckId } = route.params;
 
-  const deck = getDeckById(deckId);
-  const cards = getCardsByDeckId(deckId);
+  const [deck, setDeck] = useState<Deck | null>(null);
+  const [cards, setCards] = useState<Card[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  const loadData = async () => {
+    try {
+      setLoading(true);
+      const loadedDeck = await getDeckById(deckId);
+      const loadedCards = await getCardsByDeckId(deckId);
+      setDeck(loadedDeck);
+      setCards(loadedCards);
+    } catch (error) {
+      console.error('Failed to load study data:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useFocusEffect(
+    React.useCallback(() => {
+      loadData();
+    }, [deckId])
+  );
+
+  if (loading) {
+    return (
+      <View style={styles.container}>
+        <View style={styles.loadingContainer}>
+          <ActivityIndicator size="large" color="#000" />
+        </View>
+      </View>
+    );
+  }
 
   if (!deck) {
     return (
@@ -28,19 +59,25 @@ export default function StudyScreen() {
       <Text style={styles.deckName}>{deck.name}</Text>
       <Text style={styles.subtitle}>Flashcard Study Session</Text>
       <ScrollView style={styles.scrollView} contentContainerStyle={styles.scrollContent}>
-        {cards.map((card, index) => (
-          <View key={card.id} style={styles.cardContainer}>
-            <Text style={styles.cardNumber}>Card {index + 1} of {cards.length}</Text>
-            <View style={styles.cardSection}>
-              <Text style={styles.cardLabel}>Front:</Text>
-              <Text style={styles.cardFront}>{card.front}</Text>
-            </View>
-            <View style={styles.cardSection}>
-              <Text style={styles.cardLabel}>Back:</Text>
-              <Text style={styles.cardBack}>{card.back}</Text>
-            </View>
+        {cards.length === 0 ? (
+          <View style={styles.emptyContainer}>
+            <Text style={styles.emptyText}>No cards to study</Text>
           </View>
-        ))}
+        ) : (
+          cards.map((card, index) => (
+            <View key={card.id} style={styles.cardContainer}>
+              <Text style={styles.cardNumber}>Card {index + 1} of {cards.length}</Text>
+              <View style={styles.cardSection}>
+                <Text style={styles.cardLabel}>Front:</Text>
+                <Text style={styles.cardFront}>{card.front}</Text>
+              </View>
+              <View style={styles.cardSection}>
+                <Text style={styles.cardLabel}>Back:</Text>
+                <Text style={styles.cardBack}>{card.back}</Text>
+              </View>
+            </View>
+          ))
+        )}
       </ScrollView>
     </View>
   );
@@ -125,6 +162,20 @@ const styles = StyleSheet.create({
   errorText: {
     fontSize: 16,
     color: '#ff0000',
+    textAlign: 'center',
+  },
+  loadingContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  emptyContainer: {
+    padding: 20,
+    alignItems: 'center',
+  },
+  emptyText: {
+    fontSize: 16,
+    color: '#999',
     textAlign: 'center',
   },
 });

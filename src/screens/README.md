@@ -31,7 +31,13 @@ Screens are top-level components that represent complete pages in the app. Each 
 navigation.navigate('DeckDetail', { deckId: deck.id });
 ```
 
-**Data Source**: `dummyDecks` from `utils/dummyData.ts`
+**Data Source**: `getAllDecks()` from `utils/storage.ts` (SQLite database)
+
+**State Management**:
+- Uses `useState` for decks and loading state
+- Uses `useFocusEffect` to reload data when screen comes into focus
+- Shows loading indicator while fetching data
+- Displays empty state if no decks found
 
 ---
 
@@ -56,8 +62,14 @@ navigation.navigate('Study', { deckId });
 ```
 
 **Data Source**: 
-- Deck: `getDeckById(deckId)` from `utils/dummyData.ts`
-- Cards: `getCardsByDeckId(deckId)` from `utils/dummyData.ts`
+- Deck: `getDeckById(deckId)` from `utils/storage.ts` (SQLite database)
+- Cards: `getCardsByDeckId(deckId)` from `utils/storage.ts` (SQLite database)
+
+**State Management**:
+- Uses `useState` for deck, cards, and loading state
+- Uses `useFocusEffect` to reload data when screen comes into focus
+- Shows loading indicator while fetching data
+- Displays empty state if no cards found
 
 **Error Handling**: Displays error message if deck is not found
 
@@ -81,8 +93,14 @@ navigation.navigate('Study', { deckId });
 - Clear visual separation between cards
 
 **Data Source**:
-- Deck: `getDeckById(deckId)` from `utils/dummyData.ts`
-- Cards: `getCardsByDeckId(deckId)` from `utils/dummyData.ts`
+- Deck: `getDeckById(deckId)` from `utils/storage.ts` (SQLite database)
+- Cards: `getCardsByDeckId(deckId)` from `utils/storage.ts` (SQLite database)
+
+**State Management**:
+- Uses `useState` for deck, cards, and loading state
+- Uses `useFocusEffect` to reload data when screen comes into focus
+- Shows loading indicator while fetching data
+- Displays empty state if no cards found
 
 **Error Handling**: Displays error message if deck is not found
 
@@ -135,7 +153,10 @@ navigation.navigate('Study', { deckId });
 
 - **Route Parameters**: Always type route parameters using `RouteProp`
 - **Navigation**: Use typed navigation hooks for type safety
-- **Data Fetching**: Handle loading and error states
+- **Data Fetching**: Handle loading and error states with async/await
+- **State Management**: Use `useFocusEffect` to refresh data when screen is focused
+- **Loading States**: Always show loading indicators during async operations
+- **Empty States**: Provide helpful messages when no data is available
 - **Performance**: Use FlatList for long lists instead of ScrollView + map
 - **Accessibility**: Ensure screens are accessible
 - **Styling**: Use consistent styling patterns across screens

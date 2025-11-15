@@ -8,6 +8,7 @@ A mobile flashcard application built with React Native (Expo) and TypeScript, de
 - **Expo**: Development platform and tooling
 - **TypeScript**: Type-safe development
 - **React Navigation**: Navigation library with TypeScript support
+- **SQLite**: Local database storage via expo-sqlite
 
 ## Prerequisites
 
@@ -97,6 +98,16 @@ This project uses ESLint and Prettier for code quality:
 ### TypeScript
 
 The project is fully typed with TypeScript. Type definitions are located in `src/types/`.
+
+### Local Storage
+
+The app uses SQLite for persistent local storage:
+- Database file: `anki_app.db`
+- Automatically initialized on app start
+- Seeded with dummy data on first launch
+- All decks and cards persist across app restarts
+
+See [`src/utils/README.md`](./src/utils/README.md) for storage documentation.
 
 ## Future Features
 
