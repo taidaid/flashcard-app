@@ -20,6 +20,7 @@ export interface Deck {
 
 export type RootStackParamList = {
   Home: undefined;
-  // Future screens will be added here
+  DeckDetail: { deckId: string };
+  Study: { deckId: string };
 };
 

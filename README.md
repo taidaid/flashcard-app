@@ -64,16 +64,26 @@ npm run web
 ```
 anki-app/
 ├── src/
-│   ├── components/     # Reusable UI components
-│   ├── screens/        # Screen components
-│   ├── navigation/     # Navigation configuration
-│   ├── utils/          # Utility functions
-│   └── types/          # TypeScript type definitions
+│   ├── components/     # Reusable UI components (see src/components/README.md)
+│   ├── screens/        # Screen components (see src/screens/README.md)
+│   ├── navigation/     # Navigation configuration (see src/navigation/README.md)
+│   ├── utils/          # Utility functions (see src/utils/README.md)
+│   └── types/          # TypeScript type definitions (see src/types/README.md)
 ├── assets/             # Images, fonts, and other assets
 ├── App.tsx             # Main app component
 ├── app.json            # Expo configuration
 └── package.json        # Dependencies and scripts
 ```
+
+### Documentation
+
+Each directory contains detailed documentation:
+- [`src/README.md`](./src/README.md) - Overview of source directory structure
+- [`src/components/README.md`](./src/components/README.md) - Component documentation
+- [`src/screens/README.md`](./src/screens/README.md) - Screen documentation
+- [`src/navigation/README.md`](./src/navigation/README.md) - Navigation setup and usage
+- [`src/utils/README.md`](./src/utils/README.md) - Utility functions documentation
+- [`src/types/README.md`](./src/types/README.md) - Type definitions documentation
 
 ## Development
 
