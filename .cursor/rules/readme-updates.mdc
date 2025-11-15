@@ -1,0 +1,121 @@
+---
+description: Always update related README files when changing code
+globs: *.ts,*.tsx,*.js,*.jsx
+alwaysApply: true
+---
+# README Update Requirement
+
+When modifying code, you MUST update related README documentation to reflect the changes.
+
+## Core Rules
+
+1. **When to Update READMEs**:
+   - Adding new files or functions → Update the relevant directory README
+   - Changing function signatures → Update usage examples in README
+   - Adding new features → Update feature documentation
+   - Changing data structures → Update type documentation
+   - Modifying API/interface → Update API documentation
+
+2. **Which READMEs to Update**:
+   - **Directory READMEs**: Update `src/[directory]/README.md` when modifying files in that directory
+   - **Root README**: Update `README.md` when:
+     - Adding new dependencies
+     - Changing project structure
+     - Adding new features to tech stack
+     - Modifying setup/installation steps
+
+3. **What to Update**:
+   - Function/component documentation
+   - Usage examples
+   - API descriptions
+   - File listings
+   - Architecture diagrams (if applicable)
+   - Migration guides (if applicable)
+
+## Examples
+
+### Adding a New Utility Function
+
+**Code Change**:
+```typescript
+// src/utils/dateUtils.ts
+export function formatDate(date: Date): string {
+  return date.toISOString();
+}
+```
+
+**Required README Update**:
+```markdown
+# src/utils/README.md
+
+### dateUtils.ts
+
+**Purpose**: Date formatting utilities.
+
+**Exports**:
+- **`formatDate(date: Date): string`**
+  - Formats a date to ISO string format
+  
+  **Usage**:
+  ```typescript
+  import { formatDate } from '../utils/dateUtils';
+  const formatted = formatDate(new Date());
+  ```
+```
+
+### Modifying a Component
+
+**Code Change**:
+```typescript
+// src/components/DeckCard.tsx
+interface DeckCardProps {
+  deck: Deck;
+  onPress: () => void;
+  showDescription?: boolean; // NEW PROP
+}
+```
+
+**Required README Update**:
+```markdown
+# src/components/README.md
+
+### DeckCard
+
+**Props**:
+```typescript
+interface DeckCardProps {
+  deck: Deck;
+  onPress: () => void;
+  showDescription?: boolean; // NEW: Optional prop to show/hide description
+}
+```
+```
+
+### Adding a New Screen
+
+**Code Change**:
+```typescript
+// src/screens/CreateDeckScreen.tsx
+export default function CreateDeckScreen() { ... }
+```
+
+**Required README Updates**:
+1. Update `src/screens/README.md` with new screen documentation
+2. Update `src/navigation/README.md` with new route
+3. Update `src/types/README.md` with new route parameters (if any)
+
+## Checklist
+
+Before completing any code changes, verify:
+- [ ] All new files/functions are documented in relevant README
+- [ ] Usage examples are updated if APIs changed
+- [ ] File listings include new files
+- [ ] Architecture documentation reflects changes
+- [ ] Migration notes added if breaking changes
+
+## Enforcement
+
+This rule is enforced through:
+- Code review process
+- Pre-commit hooks (when implemented)
+- Cursor AI assistant awareness

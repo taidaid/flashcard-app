@@ -5,6 +5,7 @@ This directory contains reusable UI components used throughout the application.
 ## Overview
 
 Components are self-contained, reusable pieces of UI that can be used across multiple screens. Each component should be:
+
 - **Reusable**: Designed to work in different contexts
 - **Type-safe**: Fully typed with TypeScript
 - **Self-contained**: Includes its own styles and logic
@@ -19,6 +20,7 @@ Components are self-contained, reusable pieces of UI that can be used across mul
 Displays a flashcard deck in a card format, showing deck information and allowing navigation to the deck detail screen.
 
 **Props**:
+
 ```typescript
 interface DeckCardProps {
   deck: Deck;
@@ -27,6 +29,7 @@ interface DeckCardProps {
 ```
 
 **Usage**:
+
 ```typescript
 import DeckCard from '../components/DeckCard';
 
@@ -37,6 +40,7 @@ import DeckCard from '../components/DeckCard';
 ```
 
 **Features**:
+
 - Displays deck name, description, and card count
 - Touchable card with visual feedback
 - Styled with shadow and border for depth
@@ -52,6 +56,7 @@ import DeckCard from '../components/DeckCard';
 Displays a flashcard preview in a list format, showing the front and back of the card.
 
 **Props**:
+
 ```typescript
 interface CardListItemProps {
   card: Card;
@@ -60,6 +65,7 @@ interface CardListItemProps {
 ```
 
 **Usage**:
+
 ```typescript
 import CardListItem from '../components/CardListItem';
 
@@ -70,6 +76,7 @@ import CardListItem from '../components/CardListItem';
 ```
 
 **Features**:
+
 - Shows card front (question) and back (answer) preview
 - Truncates long text with `numberOfLines`
 - Touchable list item for navigation
@@ -81,14 +88,15 @@ import CardListItem from '../components/CardListItem';
 ### Creating New Components
 
 1. **File Structure**:
+
    ```typescript
    import React from 'react';
    import { View, Text, StyleSheet } from 'react-native';
-   
+
    interface ComponentNameProps {
      // Define props
    }
-   
+
    export default function ComponentName({ prop1, prop2 }: ComponentNameProps) {
      return (
        <View style={styles.container}>
@@ -96,7 +104,7 @@ import CardListItem from '../components/CardListItem';
        </View>
      );
    }
-   
+
    const styles = StyleSheet.create({
      // Styles
    });
@@ -118,10 +126,10 @@ import CardListItem from '../components/CardListItem';
 ## Future Components
 
 Potential components to add:
+
 - `Button` - Reusable button component
 - `Input` - Text input component
 - `Card` - Generic card container
 - `LoadingSpinner` - Loading indicator
 - `EmptyState` - Empty state message component
 - `FlashcardView` - Card flip animation component
-

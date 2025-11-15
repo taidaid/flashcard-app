@@ -23,4 +23,3 @@ export type RootStackParamList = {
   DeckDetail: { deckId: string };
   Study: { deckId: string };
 };
-

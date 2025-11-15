@@ -1,0 +1,148 @@
+---
+description: Always add unit tests when adding or modifying code
+globs: *.ts,*.tsx
+alwaysApply: true
+---
+# Unit Test Requirement
+
+All code changes MUST include corresponding unit tests.
+
+## Core Rules
+
+1. **When to Add Tests**:
+   - **New Functions**: Every new function/utility must have tests
+   - **New Components**: Every new component must have tests
+   - **New Screens**: Every new screen must have tests
+   - **Bug Fixes**: Add regression tests for bug fixes
+   - **Refactoring**: Update tests when refactoring code
+
+2. **Test File Naming**:
+   - Test files: `*.test.ts` or `*.spec.ts`
+   - Co-located: Place test files next to source files
+   - Example: `utils/storage.ts` → `utils/storage.test.ts`
+
+3. **Test Coverage Requirements**:
+   - **Minimum**: 80% code coverage
+   - **Critical Paths**: 100% coverage (database operations, API calls, business logic)
+   - **UI Components**: Test user interactions and rendering
+   - **Utilities**: Test all edge cases and error handling
+
+## Test Structure
+
+### Utility Function Tests
+
+```typescript
+// src/utils/storage.test.ts
+import { getAllDecks, saveDeck, deleteDeck } from './storage';
+import { initDatabase } from './database';
+
+describe('Storage Utilities', () => {
+  beforeEach(async () => {
+    await initDatabase();
+    // Setup test data
+  });
+
+  afterEach(async () => {
+    // Cleanup test data
+  });
+
+  describe('getAllDecks', () => {
+    it('should return empty array when no decks exist', async () => {
+      const decks = await getAllDecks();
+      expect(decks).toEqual([]);
+    });
+
+    it('should return all decks with card counts', async () => {
+      // Test implementation
+    });
+  });
+});
+```
+
+### Component Tests
+
+```typescript
+// src/components/DeckCard.test.tsx
+import React from 'react';
+import { render, fireEvent } from '@testing-library/react-native';
+import DeckCard from './DeckCard';
+
+describe('DeckCard', () => {
+  const mockDeck = {
+    id: '1',
+    name: 'Test Deck',
+    description: 'Test Description',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    cardCount: 5,
+  };
+
+  it('should render deck name', () => {
+    const { getByText } = render(
+      <DeckCard deck={mockDeck} onPress={jest.fn()} />
+    );
+    expect(getByText('Test Deck')).toBeTruthy();
+  });
+
+  it('should call onPress when pressed', () => {
+    const onPress = jest.fn();
+    const { getByText } = render(
+      <DeckCard deck={mockDeck} onPress={onPress} />
+    );
+    fireEvent.press(getByText('Test Deck'));
+    expect(onPress).toHaveBeenCalled();
+  });
+});
+```
+
+### Screen Tests
+
+```typescript
+// src/screens/HomeScreen.test.tsx
+import React from 'react';
+import { render, waitFor } from '@testing-library/react-native';
+import HomeScreen from './HomeScreen';
+import { getAllDecks } from '../utils/storage';
+
+jest.mock('../utils/storage');
+
+describe('HomeScreen', () => {
+  it('should display loading indicator initially', () => {
+    // Test implementation
+  });
+
+  it('should display decks when loaded', async () => {
+    // Test implementation
+  });
+});
+```
+
+## Testing Best Practices
+
+1. **Arrange-Act-Assert**: Structure tests clearly
+2. **Descriptive Names**: Use clear test descriptions
+3. **Isolation**: Each test should be independent
+4. **Mocking**: Mock external dependencies (database, APIs)
+5. **Edge Cases**: Test error conditions and boundary cases
+6. **Async Handling**: Properly handle async operations
+
+## Test Categories
+
+- **Unit Tests**: Test individual functions/components in isolation
+- **Integration Tests**: Test interactions between components/modules
+- **Snapshot Tests**: Test component rendering (use sparingly)
+
+## Checklist
+
+Before completing code changes:
+- [ ] Tests written for new functionality
+- [ ] Tests updated for modified functionality
+- [ ] All tests passing
+- [ ] Coverage meets minimum requirements
+- [ ] Edge cases and error conditions tested
+
+## Enforcement
+
+- Tests must pass before code can be merged
+- Coverage reports checked in CI/CD
+- Code review includes test review

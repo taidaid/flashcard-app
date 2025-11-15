@@ -5,6 +5,7 @@ This directory contains TypeScript type definitions, interfaces, and type utilit
 ## Overview
 
 Type definitions ensure type safety across the application. All shared types should be:
+
 - **Centralized**: Defined in one place for consistency
 - **Well-Documented**: Clear comments explaining purpose and usage
 - **Reusable**: Designed to be used across multiple modules
@@ -24,16 +25,17 @@ Represents a single flashcard with front and back content.
 
 ```typescript
 export interface Card {
-  id: string;              // Unique identifier for the card
-  front: string;            // Front side content (question)
-  back: string;            // Back side content (answer)
-  deckId: string;          // ID of the deck this card belongs to
-  createdAt: Date;        // Creation timestamp
-  updatedAt: Date;        // Last update timestamp
+  id: string; // Unique identifier for the card
+  front: string; // Front side content (question)
+  back: string; // Back side content (answer)
+  deckId: string; // ID of the deck this card belongs to
+  createdAt: Date; // Creation timestamp
+  updatedAt: Date; // Last update timestamp
 }
 ```
 
 **Usage**:
+
 ```typescript
 import { Card } from '../types';
 
@@ -48,6 +50,7 @@ const card: Card = {
 ```
 
 **Future Fields** (for Anki compatibility):
+
 - `noteId`: Anki note ID
 - `cardType`: Card template type
 - `dueDate`: Next review date
@@ -64,16 +67,17 @@ Represents a collection of flashcards.
 
 ```typescript
 export interface Deck {
-  id: string;                    // Unique identifier for the deck
-  name: string;                  // Deck name
-  description?: string;          // Optional deck description
-  createdAt: Date;              // Creation timestamp
-  updatedAt: Date;              // Last update timestamp
-  cardCount?: number;           // Optional count of cards in deck
+  id: string; // Unique identifier for the deck
+  name: string; // Deck name
+  description?: string; // Optional deck description
+  createdAt: Date; // Creation timestamp
+  updatedAt: Date; // Last update timestamp
+  cardCount?: number; // Optional count of cards in deck
 }
 ```
 
 **Usage**:
+
 ```typescript
 import { Deck } from '../types';
 
@@ -88,6 +92,7 @@ const deck: Deck = {
 ```
 
 **Future Fields** (for Anki compatibility):
+
 - `ankiId`: Anki deck ID
 - `config`: Deck configuration object
 - `newCardsPerDay`: Daily new card limit
@@ -102,13 +107,14 @@ Defines the navigation parameter types for all screens in the app.
 
 ```typescript
 export type RootStackParamList = {
-  Home: undefined;                    // No parameters
-  DeckDetail: { deckId: string };     // Requires deckId
-  Study: { deckId: string };          // Requires deckId
+  Home: undefined; // No parameters
+  DeckDetail: { deckId: string }; // Requires deckId
+  Study: { deckId: string }; // Requires deckId
 };
 ```
 
 **Usage**:
+
 ```typescript
 import { RootStackParamList } from '../types';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
@@ -120,6 +126,7 @@ navigation.navigate('DeckDetail', { deckId: '1' });
 ```
 
 **Future Routes**:
+
 ```typescript
 export type RootStackParamList = {
   Home: undefined;
@@ -188,7 +195,7 @@ export interface StudySession {
   deckId: string;
   startTime: Date;
   endTime?: Date;
-  cardsStudied: string[];  // Card IDs
+  cardsStudied: string[]; // Card IDs
   cardsCorrect: string[];
   cardsIncorrect: string[];
 }
@@ -202,7 +209,7 @@ export type StudyResult = 'again' | 'hard' | 'good' | 'easy';
 export interface CardReview {
   cardId: string;
   result: StudyResult;
-  timeSpent: number;  // milliseconds
+  timeSpent: number; // milliseconds
   reviewedAt: Date;
 }
 ```
@@ -213,13 +220,13 @@ export interface CardReview {
 export interface AnkiNote {
   id: string;
   guid: string;
-  mid: string;  // Model ID
-  mod: number;  // Modification time
-  usn: number;  // Update sequence number
+  mid: string; // Model ID
+  mod: number; // Modification time
+  usn: number; // Update sequence number
   tags: string;
-  flds: string;  // Fields (pipe-separated)
-  sfld: string;  // Sort field
-  csum: number;  // Checksum
+  flds: string; // Fields (pipe-separated)
+  sfld: string; // Sort field
+  csum: number; // Checksum
   flags: number;
   data: string;
 }
@@ -264,4 +271,3 @@ export interface ExportOptions {
 3. **Use Types**: For unions, intersections, and computed types
 4. **Export Everything**: Export types that might be used elsewhere
 5. **Group Related Types**: Keep related types together
-

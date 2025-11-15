@@ -38,17 +38,18 @@
 ### State Management
 
 **Options to consider:**
-- **Redux Toolkit**: 
+
+- **Redux Toolkit**:
   - Pros: Mature, predictable state management, great DevTools
   - Cons: More boilerplate, learning curve
   - Use case: Complex state management, time-travel debugging
 
-- **Zustand**: 
+- **Zustand**:
   - Pros: Simple API, minimal boilerplate, good TypeScript support
   - Cons: Smaller ecosystem than Redux
   - Use case: Simpler state needs, lightweight solution
 
-- **React Context + useReducer**: 
+- **React Context + useReducer**:
   - Pros: Built-in, no dependencies
   - Cons: Can lead to performance issues if not careful
   - Use case: Simple state management needs
@@ -58,18 +59,19 @@
 ### Data Storage
 
 **Local Storage:**
-- **@react-native-async-storage/async-storage**: 
+
+- **@react-native-async-storage/async-storage**:
   - Simple key-value storage
   - Good for user preferences and small data
   - Use case: Settings, user preferences
 
-- **expo-sqlite** or **react-native-sqlite-2**: 
+- **expo-sqlite** or **react-native-sqlite-2**:
   - SQLite database for structured data
   - Good for card storage and study history
   - Use case: Decks, cards, study sessions, review history
   - **Note**: Anki uses SQLite, so this is essential for compatibility
 
-- **WatermelonDB**: 
+- **WatermelonDB**:
   - Reactive database framework
   - Built for React Native
   - Good performance with large datasets
@@ -80,12 +82,14 @@
 ### Anki Compatibility
 
 **File Format Support:**
+
 - **.apkg files**: Anki package format (ZIP archive containing SQLite database and media files)
   - Need to implement ZIP extraction
   - Parse SQLite database structure
   - Handle media files (images, audio, video)
 
 **Database Structure:**
+
 - Anki uses SQLite with specific schema:
   - `notes` table: Card content (front/back)
   - `cards` table: Card instances with scheduling info
@@ -94,6 +98,7 @@
   - Need to maintain compatibility with Anki's schema
 
 **Spaced Reputation Algorithm:**
+
 - **SM-2 Algorithm**: Original SuperMemo algorithm
   - Simpler to implement
   - Good baseline
@@ -114,17 +119,18 @@
 ### Sync and Cloud Storage
 
 **Options:**
+
 - **AnkiWeb API**: Official Anki sync service
   - Pros: Official, reliable, users already have accounts
   - Cons: Requires reverse engineering or official API access
   - Use case: Sync with existing Anki collections
 
-- **Custom Backend**: 
+- **Custom Backend**:
   - Pros: Full control, custom features
   - Cons: Infrastructure costs, maintenance
   - Use case: Independent sync solution
 
-- **Firebase/Supabase**: 
+- **Firebase/Supabase**:
   - Pros: Easy setup, real-time sync
   - Cons: Vendor lock-in, costs at scale
   - Use case: Quick sync implementation
@@ -134,6 +140,7 @@
 ### UI/UX Libraries
 
 **Consider:**
+
 - **React Native Paper** or **NativeBase**: Component libraries
 - **React Native Reanimated**: Smooth animations
 - **React Native Gesture Handler**: Advanced gestures
@@ -141,6 +148,7 @@
 ### Testing
 
 **Consider:**
+
 - **Jest**: Unit testing
 - **React Native Testing Library**: Component testing
 - **Detox**: E2E testing
@@ -183,4 +191,3 @@
 - Prioritize offline functionality
 - Consider user migration from Anki desktop/mobile
 - Plan for scalability as users add many decks/cards
-

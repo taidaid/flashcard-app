@@ -8,12 +8,12 @@ import { dummyDecks, dummyCards } from './dummyData';
  */
 export async function seedDatabase(): Promise<void> {
   const db = await initDatabase();
-  
+
   // Check if decks already exist
   const existingDecks = await db.getFirstAsync<{ count: number }>(
     'SELECT COUNT(*) as count FROM decks'
   );
-  
+
   // Only seed if database is empty
   if (existingDecks && existingDecks.count > 0) {
     return;
@@ -30,4 +30,3 @@ export async function seedDatabase(): Promise<void> {
     await saveCard(card);
   }
 }
-

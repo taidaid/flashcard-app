@@ -1,7 +1,17 @@
-import React, { useState } from 'react';
-import { View, Text, StyleSheet, ScrollView, ActivityIndicator } from 'react-native';
-import { useRoute, useNavigation, useFocusEffect } from '@react-navigation/native';
-import { RouteProp } from '@react-navigation/native';
+import React, { useCallback, useState } from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  ScrollView,
+  ActivityIndicator,
+} from 'react-native';
+import {
+  useRoute,
+  useNavigation,
+  useFocusEffect,
+  RouteProp,
+} from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList, Deck, Card } from '../types';
 import { getDeckById, getCardsByDeckId } from '../utils/storage';
@@ -19,7 +29,7 @@ export default function DeckDetailScreen() {
   const [cards, setCards] = useState<Card[]>([]);
   const [loading, setLoading] = useState(true);
 
-  const loadData = async () => {
+  const loadData = useCallback(async () => {
     try {
       setLoading(true);
       const loadedDeck = await getDeckById(deckId);
@@ -31,12 +41,12 @@ export default function DeckDetailScreen() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [deckId]);
 
   useFocusEffect(
     React.useCallback(() => {
       loadData();
-    }, [deckId])
+    }, [deckId, loadData])
   );
 
   const handleCardPress = () => {
@@ -69,18 +79,17 @@ export default function DeckDetailScreen() {
         <Text style={styles.description}>{deck.description}</Text>
       )}
       <Text style={styles.sectionTitle}>Cards ({cards.length})</Text>
-      <ScrollView style={styles.scrollView} contentContainerStyle={styles.scrollContent}>
+      <ScrollView
+        style={styles.scrollView}
+        contentContainerStyle={styles.scrollContent}
+      >
         {cards.length === 0 ? (
           <View style={styles.emptyContainer}>
             <Text style={styles.emptyText}>No cards in this deck</Text>
           </View>
         ) : (
           cards.map((card) => (
-            <CardListItem
-              key={card.id}
-              card={card}
-              onPress={handleCardPress}
-            />
+            <CardListItem key={card.id} card={card} onPress={handleCardPress} />
           ))
         )}
       </ScrollView>
@@ -148,4 +157,3 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
 });
-

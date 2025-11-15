@@ -1,5 +1,5 @@
 import { getDatabase } from './database';
-import { Deck, Card } from '../types';
+import type { Deck, Card } from '../types';
 
 // Deck operations
 
@@ -47,7 +47,8 @@ export async function getDeckById(deckId: string): Promise<Deck | null> {
     createdAt: string;
     updatedAt: string;
     cardCount: number;
-  }>(`
+  }>(
+    `
     SELECT 
       d.*,
       COUNT(c.id) as cardCount
@@ -55,7 +56,9 @@ export async function getDeckById(deckId: string): Promise<Deck | null> {
     LEFT JOIN cards c ON d.id = c.deckId
     WHERE d.id = ?
     GROUP BY d.id
-  `, [deckId]);
+  `,
+    [deckId]
+  );
 
   if (!result) {
     return null;
@@ -197,4 +200,3 @@ export async function deleteCardsByDeckId(deckId: string): Promise<void> {
   const db = await getDatabase();
   await db.runAsync('DELETE FROM cards WHERE deckId = ?', [deckId]);
 }
-

@@ -23,12 +23,14 @@ A mobile flashcard application built with React Native (Expo) and TypeScript, de
 ### Installation
 
 1. Clone the repository:
+
 ```bash
 git clone <repository-url>
 cd anki-app
 ```
 
 2. Install dependencies:
+
 ```bash
 npm install
 ```
@@ -36,6 +38,7 @@ npm install
 ### Running the App
 
 #### Start the development server:
+
 ```bash
 npm start
 ```
@@ -79,6 +82,7 @@ anki-app/
 ### Documentation
 
 Each directory contains detailed documentation:
+
 - [`src/README.md`](./src/README.md) - Overview of source directory structure
 - [`src/components/README.md`](./src/components/README.md) - Component documentation
 - [`src/screens/README.md`](./src/screens/README.md) - Screen documentation
@@ -88,20 +92,57 @@ Each directory contains detailed documentation:
 
 ## Development
 
+### Development Workflow
+
+See [`WORKFLOW.md`](./WORKFLOW.md) for detailed development workflow and quality standards.
+
 ### Code Quality
 
-This project uses ESLint and Prettier for code quality:
+This project uses multiple tools for code quality:
 
-- **ESLint**: Linting with TypeScript support
-- **Prettier**: Code formatting
+- **TypeScript**: Type checking (`npm run type-check`)
+- **ESLint**: Linting with TypeScript and SonarQube support (`npm run lint`)
+- **Prettier**: Code formatting (`npm run format`)
+- **Jest**: Unit testing (`npm run test`)
+- **SonarQube**: Static analysis via `eslint-plugin-sonarjs`
+
+### Running Quality Checks
+
+```bash
+# Run all quality checks
+npm run check
+
+# Individual checks
+npm run type-check      # TypeScript type checking
+npm run lint            # ESLint linting
+npm run test            # Run tests
+npm run test:coverage   # Run tests with coverage
+npm run format:check    # Check formatting
+```
+
+### Pre-commit Hooks
+
+Pre-commit hooks automatically run quality checks before commits:
+
+- Type checking
+- Linting
+- Formatting check
+- Tests with coverage
 
 ### TypeScript
 
 The project is fully typed with TypeScript. Type definitions are located in `src/types/`.
 
+### Testing
+
+- **Framework**: Jest with React Native Testing Library
+- **Coverage**: Minimum 80% coverage required
+- **Test Files**: Co-located with source files (`*.test.ts`, `*.test.tsx`)
+
 ### Local Storage
 
 The app uses SQLite for persistent local storage:
+
 - Database file: `anki_app.db`
 - Automatically initialized on app start
 - Seeded with dummy data on first launch
@@ -129,4 +170,3 @@ See [`src/utils/README.md`](./src/utils/README.md) for storage documentation.
 ## License
 
 [Add your license here]
-

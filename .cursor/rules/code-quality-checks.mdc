@@ -1,0 +1,120 @@
+---
+description: Always run linting, type-checking, tests, and static analysis when changing code
+globs: *.ts,*.tsx,*.js,*.jsx
+alwaysApply: true
+---
+# Code Quality Checks Requirement
+
+Before completing any code changes, you MUST run all quality checks to ensure code meets standards.
+
+## Required Checks
+
+1. **Type Checking**: `npm run type-check`
+   - Ensures TypeScript compilation succeeds
+   - Catches type errors before runtime
+   - Must pass with zero errors
+
+2. **Linting**: `npm run lint`
+   - ESLint checks for code quality issues
+   - Enforces coding standards
+   - Must pass with zero errors (warnings acceptable if documented)
+
+3. **Tests**: `npm run test`
+   - All unit tests must pass
+   - Coverage must meet minimum threshold (80%)
+   - No skipped or failing tests
+
+4. **Static Analysis**: `npm run analyze`
+   - SonarQube analysis for code quality
+   - Security vulnerability scanning
+   - Code smell detection
+
+5. **Formatting**: `npm run format:check`
+   - Prettier formatting validation
+   - Ensures consistent code style
+
+## Workflow
+
+### Before Committing
+
+Always run the full check suite:
+```bash
+npm run check
+```
+
+This runs all checks in sequence and fails if any check fails.
+
+### Individual Checks
+
+You can run checks individually:
+```bash
+npm run type-check    # TypeScript type checking
+npm run lint          # ESLint linting
+npm run test          # Run tests
+npm run test:coverage # Run tests with coverage
+npm run analyze       # SonarQube analysis
+npm run format:check  # Prettier format check
+npm run format        # Auto-fix formatting issues
+```
+
+### Pre-commit Hook
+
+The pre-commit hook automatically runs:
+- Type checking
+- Linting
+- Tests
+- Formatting check
+
+If any check fails, the commit is blocked.
+
+## Fixing Issues
+
+### Type Errors
+- Fix type definitions
+- Add proper type annotations
+- Use type assertions only when necessary
+
+### Linting Errors
+- Fix code style issues
+- Resolve unused variables
+- Fix import ordering
+- Run `npm run lint:fix` for auto-fixable issues
+
+### Test Failures
+- Fix broken tests
+- Update tests for changed functionality
+- Ensure mocks are properly configured
+
+### Coverage Issues
+- Add tests for uncovered code paths
+- Focus on critical business logic
+- Aim for 80%+ coverage
+
+### Static Analysis Issues
+- Address code smells
+- Fix security vulnerabilities
+- Improve code maintainability
+
+## Checklist
+
+Before completing code changes:
+- [ ] `npm run type-check` passes
+- [ ] `npm run lint` passes
+- [ ] `npm run test` passes
+- [ ] `npm run test:coverage` meets threshold
+- [ ] `npm run analyze` passes
+- [ ] `npm run format:check` passes
+- [ ] All checks pass with `npm run check`
+
+## CI/CD Integration
+
+These checks are also run in CI/CD pipeline:
+- Pull requests must pass all checks
+- Main branch is protected
+- Automated quality gates prevent merging failing code
+
+## Enforcement
+
+- Pre-commit hooks prevent commits with failing checks
+- CI/CD blocks merges with failing checks
+- Code reviews verify checks have been run

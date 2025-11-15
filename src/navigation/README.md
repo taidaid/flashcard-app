@@ -23,6 +23,7 @@ Study Screen
 ## Screen Definitions
 
 ### Home Screen
+
 - **Route Name**: `Home`
 - **Path**: `/`
 - **Parameters**: None
@@ -30,14 +31,16 @@ Study Screen
 - **Component**: `src/screens/HomeScreen.tsx`
 
 ### Deck Detail Screen
+
 - **Route Name**: `DeckDetail`
 - **Path**: `/deck/:deckId`
-- **Parameters**: 
+- **Parameters**:
   - `deckId` (string): Unique identifier for the deck
 - **Purpose**: Shows detailed information about a specific deck, including card count, description, and study options
 - **Component**: `src/screens/DeckDetailScreen.tsx`
 
 ### Study Screen
+
 - **Route Name**: `Study`
 - **Path**: `/study/:deckId`
 - **Parameters**:
@@ -72,11 +75,11 @@ type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
 
 function MyComponent() {
   const navigation = useNavigation<NavigationProp>();
-  
+
   const handleDeckPress = (deckId: string) => {
     navigation.navigate('DeckDetail', { deckId });
   };
-  
+
   // ...
 }
 ```
@@ -100,7 +103,7 @@ type DeckDetailRouteProp = RouteProp<RootStackParamList, 'DeckDetail'>;
 function DeckDetailScreen() {
   const route = useRoute<DeckDetailRouteProp>();
   const { deckId } = route.params;
-  
+
   // Use deckId to fetch deck data
 }
 ```
@@ -121,7 +124,7 @@ Each screen can have custom options:
 <Stack.Screen
   name="Home"
   component={HomeScreen}
-  options={{ 
+  options={{
     title: 'Home',
     headerStyle: { backgroundColor: '#f8f9fa' },
     // ... other options
@@ -130,6 +133,7 @@ Each screen can have custom options:
 ```
 
 Common options include:
+
 - `title`: Header title for the screen
 - `headerStyle`: Styling for the header
 - `headerTintColor`: Color for header text and buttons
@@ -157,4 +161,3 @@ Potential navigation improvements:
 - `src/types/index.ts`: TypeScript type definitions for navigation
 - `src/screens/`: Screen components used in navigation
 - `App.tsx`: Root component that includes Navigation
-

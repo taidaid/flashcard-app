@@ -39,3 +39,11 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# testing
+coverage/
+.nyc_output/
+*.lcov
+
+# jest
+.jest-cache/

@@ -1,9 +1,14 @@
-import React, { useState } from 'react';
-import { View, Text, StyleSheet, ScrollView, ActivityIndicator } from 'react-native';
-import { useRoute, useFocusEffect } from '@react-navigation/native';
-import { RouteProp } from '@react-navigation/native';
-import { RootStackParamList, Deck, Card } from '../types';
-import { getDeckById, getCardsByDeckId } from '../utils/storage';
+import React, { useCallback, useState } from 'react';
+import {
+  ActivityIndicator,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
+import { useFocusEffect, useRoute, RouteProp } from '@react-navigation/native';
+import { Card, Deck, RootStackParamList } from '../types';
+import { getCardsByDeckId, getDeckById } from '../utils/storage';
 
 type StudyRouteProp = RouteProp<RootStackParamList, 'Study'>;
 
@@ -15,7 +20,7 @@ export default function StudyScreen() {
   const [cards, setCards] = useState<Card[]>([]);
   const [loading, setLoading] = useState(true);
 
-  const loadData = async () => {
+  const loadData = useCallback(async () => {
     try {
       setLoading(true);
       const loadedDeck = await getDeckById(deckId);
@@ -27,12 +32,12 @@ export default function StudyScreen() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [deckId]);
 
   useFocusEffect(
     React.useCallback(() => {
       loadData();
-    }, [deckId])
+    }, [deckId, loadData])
   );
 
   if (loading) {
@@ -58,7 +63,10 @@ export default function StudyScreen() {
       <Text style={styles.title}>Study Screen</Text>
       <Text style={styles.deckName}>{deck.name}</Text>
       <Text style={styles.subtitle}>Flashcard Study Session</Text>
-      <ScrollView style={styles.scrollView} contentContainerStyle={styles.scrollContent}>
+      <ScrollView
+        style={styles.scrollView}
+        contentContainerStyle={styles.scrollContent}
+      >
         {cards.length === 0 ? (
           <View style={styles.emptyContainer}>
             <Text style={styles.emptyText}>No cards to study</Text>
@@ -66,7 +74,9 @@ export default function StudyScreen() {
         ) : (
           cards.map((card, index) => (
             <View key={card.id} style={styles.cardContainer}>
-              <Text style={styles.cardNumber}>Card {index + 1} of {cards.length}</Text>
+              <Text style={styles.cardNumber}>
+                Card {index + 1} of {cards.length}
+              </Text>
               <View style={styles.cardSection}>
                 <Text style={styles.cardLabel}>Front:</Text>
                 <Text style={styles.cardFront}>{card.front}</Text>
@@ -179,4 +189,3 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
 });
-

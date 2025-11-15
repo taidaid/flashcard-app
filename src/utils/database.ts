@@ -1,5 +1,4 @@
 import * as SQLite from 'expo-sqlite';
-import { Deck, Card } from '../types';
 
 let db: SQLite.SQLiteDatabase | null = null;
 
@@ -61,4 +60,3 @@ export async function closeDatabase(): Promise<void> {
     db = null;
   }
 }
-

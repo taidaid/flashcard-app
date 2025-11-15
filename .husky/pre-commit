@@ -1,1 +1,22 @@
-node check-readme-updated.js
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+echo "Running pre-commit checks..."
+
+# Type checking
+echo "Running TypeScript type check..."
+npm run type-check || exit 1
+
+# Linting
+echo "Running ESLint..."
+npm run lint || exit 1
+
+# Formatting check
+echo "Checking code formatting..."
+npm run format:check || exit 1
+
+# Tests (allow to pass if no tests exist yet)
+echo "Running tests..."
+npm run test -- --passWithNoTests || exit 1
+
+echo "All pre-commit checks passed!"

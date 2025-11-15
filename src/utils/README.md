@@ -5,6 +5,7 @@ This directory contains utility functions, helper functions, and shared data tha
 ## Overview
 
 Utilities are helper functions and data that provide common functionality or shared resources. They should be:
+
 - **Pure Functions**: When possible, functions should be pure (no side effects)
 - **Well-Typed**: All functions should have proper TypeScript types
 - **Documented**: Functions should have clear documentation
@@ -33,6 +34,7 @@ Utilities are helper functions and data that provide common functionality or sha
   - Useful for cleanup or testing
 
 **Database Schema**:
+
 - `decks` table: id, name, description, createdAt, updatedAt
 - `cards` table: id, front, back, deckId, createdAt, updatedAt
 - Foreign key relationship: cards.deckId → decks.id (CASCADE delete)
@@ -51,22 +53,24 @@ Utilities are helper functions and data that provide common functionality or sha
 - **`getAllDecks(): Promise<Deck[]>`**
   - Returns all decks with card counts
   - Ordered by updatedAt (most recent first)
-  
+
   **Usage**:
+
   ```typescript
   import { getAllDecks } from '../utils/storage';
-  
+
   const decks = await getAllDecks();
   ```
 
 - **`getDeckById(deckId: string): Promise<Deck | null>`**
   - Returns a deck by ID with card count
   - Returns `null` if not found
-  
+
   **Usage**:
+
   ```typescript
   import { getDeckById } from '../utils/storage';
-  
+
   const deck = await getDeckById('1');
   if (deck) {
     console.log(deck.name);
@@ -76,11 +80,12 @@ Utilities are helper functions and data that provide common functionality or sha
 - **`saveDeck(deck: Deck): Promise<void>`**
   - Creates or updates a deck (INSERT OR REPLACE)
   - Automatically handles timestamps
-  
+
   **Usage**:
+
   ```typescript
   import { saveDeck } from '../utils/storage';
-  
+
   await saveDeck({
     id: '1',
     name: 'My Deck',
@@ -92,11 +97,12 @@ Utilities are helper functions and data that provide common functionality or sha
 
 - **`deleteDeck(deckId: string): Promise<void>`**
   - Deletes a deck and all its cards (CASCADE)
-  
+
   **Usage**:
+
   ```typescript
   import { deleteDeck } from '../utils/storage';
-  
+
   await deleteDeck('1');
   ```
 
@@ -105,32 +111,35 @@ Utilities are helper functions and data that provide common functionality or sha
 - **`getCardsByDeckId(deckId: string): Promise<Card[]>`**
   - Returns all cards for a specific deck
   - Ordered by createdAt (oldest first)
-  
+
   **Usage**:
+
   ```typescript
   import { getCardsByDeckId } from '../utils/storage';
-  
+
   const cards = await getCardsByDeckId('1');
   ```
 
 - **`getCardById(cardId: string): Promise<Card | null>`**
   - Returns a card by ID
   - Returns `null` if not found
-  
+
   **Usage**:
+
   ```typescript
   import { getCardById } from '../utils/storage';
-  
+
   const card = await getCardById('1');
   ```
 
 - **`saveCard(card: Card): Promise<void>`**
   - Creates or updates a card (INSERT OR REPLACE)
-  
+
   **Usage**:
+
   ```typescript
   import { saveCard } from '../utils/storage';
-  
+
   await saveCard({
     id: '1',
     front: 'Question',
@@ -143,21 +152,23 @@ Utilities are helper functions and data that provide common functionality or sha
 
 - **`deleteCard(cardId: string): Promise<void>`**
   - Deletes a card
-  
+
   **Usage**:
+
   ```typescript
   import { deleteCard } from '../utils/storage';
-  
+
   await deleteCard('1');
   ```
 
 - **`deleteCardsByDeckId(deckId: string): Promise<void>`**
   - Deletes all cards for a deck
-  
+
   **Usage**:
+
   ```typescript
   import { deleteCardsByDeckId } from '../utils/storage';
-  
+
   await deleteCardsByDeckId('1');
   ```
 
@@ -201,11 +212,12 @@ Utilities are helper functions and data that provide common functionality or sha
 - **`getDeckById(deckId: string): Deck | undefined`**
   - Finds and returns a deck by its ID
   - Returns `undefined` if deck is not found
-  
+
   **Usage**:
+
   ```typescript
   import { getDeckById } from '../utils/dummyData';
-  
+
   const deck = getDeckById('1');
   if (deck) {
     console.log(deck.name);
@@ -215,13 +227,14 @@ Utilities are helper functions and data that provide common functionality or sha
 - **`getCardsByDeckId(deckId: string): Card[]`**
   - Returns all cards belonging to a specific deck
   - Returns empty array if no cards found
-  
+
   **Usage**:
+
   ```typescript
   import { getCardsByDeckId } from '../utils/dummyData';
-  
+
   const cards = getCardsByDeckId('1');
-  cards.forEach(card => {
+  cards.forEach((card) => {
     console.log(card.front);
   });
   ```
@@ -229,11 +242,12 @@ Utilities are helper functions and data that provide common functionality or sha
 - **`getCardById(cardId: string): Card | undefined`**
   - Finds and returns a card by its ID
   - Returns `undefined` if card is not found
-  
+
   **Usage**:
+
   ```typescript
   import { getCardById } from '../utils/dummyData';
-  
+
   const card = getCardById('1');
   if (card) {
     console.log(card.front, card.back);
@@ -282,26 +296,31 @@ useEffect(() => {
 Potential utility files to add:
 
 ### ankiParser.ts
+
 - Parse .apkg files
 - Extract SQLite database
 - Parse Anki card format
 
 ### spacedRepetition.ts
+
 - SM-2 algorithm implementation
 - Anki algorithm implementation
 - Calculate next review date
 
 ### dateUtils.ts
+
 - Date formatting functions
 - Date comparison utilities
 - Relative time formatting
 
 ### validation.ts
+
 - Input validation functions
 - Deck/card validation
 - File format validation
 
 ### constants.ts
+
 - App-wide constants
 - Configuration values
 - Default settings
@@ -358,7 +377,7 @@ The app uses SQLite for persistent local storage:
 ### Viewing the Database
 
 You can view the database using:
+
 - SQLite command line: `sqlite3 anki_app.db`
 - DB Browser for SQLite: https://sqlitebrowser.org/
 - Export functionality (to be implemented)
-

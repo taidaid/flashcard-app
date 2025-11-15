@@ -5,6 +5,7 @@ This directory contains all screen components - full-page views that represent d
 ## Overview
 
 Screens are top-level components that represent complete pages in the app. Each screen:
+
 - Maps to a route in the navigation system
 - Manages its own state and data fetching
 - Handles user interactions and navigation
@@ -21,12 +22,14 @@ Screens are top-level components that represent complete pages in the app. Each 
 **Purpose**: Displays a list of all available flashcard decks.
 
 **Features**:
+
 - Shows all decks in a scrollable list
 - Each deck is displayed using the `DeckCard` component
 - Tapping a deck navigates to the `DeckDetail` screen
 - Displays deck name, description, and card count
 
 **Navigation**:
+
 ```typescript
 navigation.navigate('DeckDetail', { deckId: deck.id });
 ```
@@ -34,6 +37,7 @@ navigation.navigate('DeckDetail', { deckId: deck.id });
 **Data Source**: `getAllDecks()` from `utils/storage.ts` (SQLite database)
 
 **State Management**:
+
 - Uses `useState` for decks and loading state
 - Uses `useFocusEffect` to reload data when screen comes into focus
 - Shows loading indicator while fetching data
@@ -50,6 +54,7 @@ navigation.navigate('DeckDetail', { deckId: deck.id });
 **Purpose**: Shows detailed information about a specific deck and lists all cards in that deck.
 
 **Features**:
+
 - Displays deck name and description
 - Shows a scrollable list of all cards in the deck
 - Each card is displayed using the `CardListItem` component
@@ -57,15 +62,18 @@ navigation.navigate('DeckDetail', { deckId: deck.id });
 - Shows card count
 
 **Navigation**:
+
 ```typescript
 navigation.navigate('Study', { deckId });
 ```
 
-**Data Source**: 
+**Data Source**:
+
 - Deck: `getDeckById(deckId)` from `utils/storage.ts` (SQLite database)
 - Cards: `getCardsByDeckId(deckId)` from `utils/storage.ts` (SQLite database)
 
 **State Management**:
+
 - Uses `useState` for deck, cards, and loading state
 - Uses `useFocusEffect` to reload data when screen comes into focus
 - Shows loading indicator while fetching data
@@ -84,6 +92,7 @@ navigation.navigate('Study', { deckId });
 **Purpose**: Displays all flashcard data for studying, showing both front and back of each card.
 
 **Features**:
+
 - Shows deck name and study session title
 - Displays all cards in a scrollable list
 - Each card shows:
@@ -93,10 +102,12 @@ navigation.navigate('Study', { deckId });
 - Clear visual separation between cards
 
 **Data Source**:
+
 - Deck: `getDeckById(deckId)` from `utils/storage.ts` (SQLite database)
 - Cards: `getCardsByDeckId(deckId)` from `utils/storage.ts` (SQLite database)
 
 **State Management**:
+
 - Uses `useState` for deck, cards, and loading state
 - Uses `useFocusEffect` to reload data when screen comes into focus
 - Shows loading indicator while fetching data
@@ -105,6 +116,7 @@ navigation.navigate('Study', { deckId });
 **Error Handling**: Displays error message if deck is not found
 
 **Future Enhancements**:
+
 - Card flip animation
 - One card at a time view
 - Study progress tracking
@@ -116,6 +128,7 @@ navigation.navigate('Study', { deckId });
 ### Creating New Screens
 
 1. **File Structure**:
+
    ```typescript
    import React from 'react';
    import { View, Text, StyleSheet } from 'react-native';
@@ -123,23 +136,23 @@ navigation.navigate('Study', { deckId });
    import { RouteProp } from '@react-navigation/native';
    import { NativeStackNavigationProp } from '@react-navigation/native-stack';
    import { RootStackParamList } from '../types';
-   
+
    type ScreenRouteProp = RouteProp<RootStackParamList, 'ScreenName'>;
    type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
-   
+
    export default function ScreenName() {
      const route = useRoute<ScreenRouteProp>();
      const navigation = useNavigation<NavigationProp>();
-     
+
      // Screen logic
-     
+
      return (
        <View style={styles.container}>
          {/* Screen content */}
        </View>
      );
    }
-   
+
    const styles = StyleSheet.create({
      // Styles
    });
@@ -174,6 +187,7 @@ StudyScreen
 ## Future Screens
 
 Potential screens to add:
+
 - `CreateDeckScreen` - Create a new deck
 - `EditDeckScreen` - Edit deck information
 - `CreateCardScreen` - Create a new card
@@ -181,4 +195,3 @@ Potential screens to add:
 - `SettingsScreen` - App settings
 - `ImportScreen` - Import decks from .apkg files
 - `ExportScreen` - Export decks
-
