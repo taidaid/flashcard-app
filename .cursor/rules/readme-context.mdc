@@ -1,0 +1,141 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+# README Context Rule
+
+This rule defines the standards for gathering context from README files before making code changes and maintaining documentation.
+
+<rule>
+name: readme_context
+description: Standards for checking README files for context before making code changes and maintaining documentation
+
+## Core Rules
+
+1. **Search Scope**:
+   - Check for README files in the following order:
+     1. Same directory as the file being modified
+     2. Parent directory
+     3. Project root directory
+   - File patterns to check:
+     - README.md
+     - README.markdown
+     - README.txt
+     - readme.md
+
+2. **Required Information**:
+   - Project structure and organization
+   - Component/module purpose
+   - Dependencies and requirements
+   - Configuration details
+   - Development guidelines
+   - API specifications (if applicable)
+
+3. **Context Application**:
+   - Apply discovered conventions and patterns
+   - Follow documented coding standards
+   - Respect architectural decisions
+   - Maintain consistency with existing patterns
+   - Honor documented constraints
+
+4. **When to Check**:
+   - Before creating new files
+   - Before modifying existing files
+   - Before restructuring directories
+   - Before adding new dependencies
+   - Before implementing new features
+
+5. **Documentation Updates Required**:
+   - Update README when:
+     - Adding new features or endpoints
+     - Modifying existing functionality
+     - Changing configuration requirements
+     - Adding or updating dependencies
+     - Modifying project structure
+     - Changing build or deployment processes
+   - Documentation changes must:
+     - Be in the same PR/commit as the code changes
+     - Accurately reflect the new state of the code
+     - Include examples for new functionality
+     - Update any affected diagrams or workflows
+     - Maintain consistent formatting and style
+
+## Examples
+
+Good Practice:
+```typescript
+// Found in nearby README.md:
+// "Services should be singleton classes with dependency injection"
+
+// ✅ Following README guidelines
+@Injectable()
+export class UserService {
+  constructor(private readonly database: Database) {}
+}
+
+// ✅ README.md updated with new endpoint documentation:
+/**
+ * Added to README.md:
+ * ## API Endpoints
+ * ### POST /user
+ * Creates a new user with validation.
+ * Required fields: email, username, password
+ */
+@Post('/user')
+async createUser(@Body() userData: CreateUserDto) {
+  await validateInput(userData);
+  return this.userService.create(userData);
+}
+```
+
+Bad Practice:
+```typescript
+// ❌ Ignoring README guidelines about singleton services
+export class UserService {
+  private static instance: UserService;
+  
+  public static getInstance() {
+    if (!UserService.instance) {
+      UserService.instance = new UserService();
+    }
+    return UserService.instance;
+  }
+}
+
+// ❌ New endpoint added without README documentation
+@Post('/user')
+async createUser(@Body() userData: any) {
+  return this.userService.create(userData);
+}
+```
+
+## Documentation Update Examples
+
+Good Update:
+```markdown
+# Before PR
+## API Endpoints
+- GET /users - List all users
+
+# After PR (✅ Documentation updated with code changes)
+## API Endpoints
+- GET /users - List all users
+- POST /user - Create new user
+  - Required fields: email, username, password
+  - Returns: Created user object
+  - Validates input before creation
+```
+
+Bad Update:
+```markdown
+# ❌ Documentation not updated with new endpoint
+## API Endpoints
+- GET /users - List all users
+# New POST /user endpoint exists in code but not documented here
+```
+
+metadata:
+  priority: high
+  version: 1.0
+</rule> 

@@ -1,0 +1,82 @@
+---
+description: Guidelines for using the any type in TypeScript files
+globs: *.ts,*.tsx
+alwaysApply: true
+---
+# TypeScript `any` Type Usage Policy
+
+The `any` type should be avoided in production code as it defeats TypeScript's type checking benefits. This rule enforces strict typing practices across the codebase.
+
+## Core Rules
+
+1. **Production Code** (non-test files):
+   - NEVER use the `any` type
+   - Instead use:
+     - Proper type definitions
+     - `unknown` for truly unknown types
+     - Generic type parameters
+     - Specific union types
+     - Type assertions with `as` when necessary
+
+2. **Test Files** (*.spec.ts, *.spec.tsx):
+   - `any` type is permitted for:
+     - Mocking complex objects
+     - Test utilities
+     - Partial implementations of interfaces
+     - Stub data
+
+## Examples
+
+Bad (Production Code):
+```typescript
+// Don't do this in non-test files
+function processData(data: any) {  // ❌ Using any
+  return data.someProperty;
+}
+
+const config: any = {  // ❌ Using any
+  setting: true
+};
+```
+
+Good (Production Code):
+```typescript
+// Do this instead
+interface DataType {
+  someProperty: string;
+}
+
+function processData(data: DataType) {  // ✅ Proper typing
+  return data.someProperty;
+}
+
+interface Config {
+  setting: boolean;
+}
+
+const config: Config = {  // ✅ Proper typing
+  setting: true
+};
+
+// When type is unknown
+function processUnknown(data: unknown) {  // ✅ Using unknown
+  if (typeof data === 'string') {
+    return data.toUpperCase();
+  }
+  throw new Error('Invalid data type');
+}
+```
+
+Acceptable (Test Files):
+```typescript
+// In *.spec.ts or *.spec.tsx files
+const mockService: any = {  // ✅ Acceptable in tests
+  getData: jest.fn(),
+  processStuff: jest.fn()
+};
+
+const stubData: any = {  // ✅ Acceptable in tests
+  id: 1,
+  // ... other test properties
+};
+```
