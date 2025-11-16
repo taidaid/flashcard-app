@@ -1,13 +1,12 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { Deck } from '../types';
-
 interface DeckCardProps {
   deck: Deck;
   onPress: () => void;
 }
 
-export default function DeckCard({ deck, onPress }: DeckCardProps) {
+export default function DeckCard({ deck, onPress }: Readonly<DeckCardProps>) {
   return (
     <TouchableOpacity style={styles.container} onPress={onPress}>
       <View style={styles.content}>

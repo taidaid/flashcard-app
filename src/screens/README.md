@@ -159,13 +159,19 @@ navigation.navigate('Import', { importType: 'cards', deckId: deckId });
 
 **Dependencies**: `expo-document-picker` for file selection
 
+**Import Functionality**:
+
+- Supports importing from `.json`, `.csv`, and `.apkg` (Anki) file formats
+- JSON: Import decks and/or cards
+- CSV: Import cards only (requires front/back columns)
+- APKG: Import Anki decks with full card support, including template processing
+
 **Future Enhancements**:
 
-- Actual import logic for .apkg files (Anki format)
-- Support for other file formats (JSON, CSV)
 - Import progress indicator
-- Error handling for invalid file formats
 - Preview of import data before confirming
+- Support for media files in .apkg imports
+- Better HTML rendering (currently strips HTML tags)
 
 ## Screen Guidelines
 

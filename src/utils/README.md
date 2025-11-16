@@ -174,6 +174,104 @@ Utilities are helper functions and data that provide common functionality or sha
 
 ---
 
+### import.ts
+
+**Purpose**: Provides file import functionality for decks and cards from JSON and CSV files.
+
+**Exports**:
+
+- **`importFromFile(fileUri: string, fileName: string, importType: 'decks' | 'cards', targetDeckId?: string): Promise<ImportResult>`**
+  - Main import function that determines file format and imports accordingly
+  - Supports `.json` and `.csv` file formats
+  - Returns import result with success status, counts, and errors
+
+  **Usage**:
+
+  ```typescript
+  import { importFromFile } from '../utils/import';
+
+  const result = await importFromFile(fileUri, 'decks.json', 'decks');
+
+  if (result.success) {
+    console.log(`Imported ${result.decksImported} decks`);
+  }
+  ```
+
+- **`importFromJSON(fileUri: string, importType: 'decks' | 'cards', targetDeckId?: string): Promise<ImportResult>`**
+  - Imports decks and/or cards from a JSON file
+  - Expected JSON format:
+    ```json
+    {
+      "decks": [
+        {
+          "id": "deck-1",
+          "name": "My Deck",
+          "description": "Description",
+          "createdAt": "2024-01-01T00:00:00.000Z",
+          "updatedAt": "2024-01-01T00:00:00.000Z"
+        }
+      ],
+      "cards": [
+        {
+          "id": "card-1",
+          "front": "Question",
+          "back": "Answer",
+          "deckId": "deck-1",
+          "createdAt": "2024-01-01T00:00:00.000Z",
+          "updatedAt": "2024-01-01T00:00:00.000Z"
+        }
+      ]
+    }
+    ```
+
+- **`importFromCSV(fileUri: string, importType: 'decks' | 'cards', targetDeckId?: string): Promise<ImportResult>`**
+  - Imports cards from a CSV file
+  - CSV format:
+    ```
+    front,back
+    Question 1,Answer 1
+    Question 2,Answer 2
+    ```
+  - Or with deckId column:
+    ```
+    front,back,deckId
+    Question 1,Answer 1,deck-1
+    ```
+  - Note: CSV import is only supported for cards, not decks
+
+- **`importFromAPKG(fileUri: string, importType: 'decks' | 'cards', targetDeckId?: string): Promise<ImportResult>`**
+  - Imports decks and/or cards from an Anki .apkg package file
+  - Supports importing full decks (with all cards) or cards into an existing deck
+  - Parses Anki's SQLite database format and converts to app format
+  - Handles Anki note models and templates
+  - Strips HTML formatting from card content
+  - Based on: [Anki .apkg format documentation](https://github.com/SergioFacchini/anki-cards-web-browser/blob/master/documentation/Processing%20Anki's%20.apkg%20files.md)
+
+**ImportResult Interface**:
+
+```typescript
+interface ImportResult {
+  success: boolean;
+  decksImported?: number;
+  cardsImported?: number;
+  errors?: string[];
+}
+```
+
+**Error Handling**:
+
+- Individual item errors are collected and returned in the `errors` array
+- Import continues even if some items fail
+- Success is true if at least one item was imported successfully
+
+**Supported File Formats**:
+
+- `.json` - JSON format for decks and cards
+- `.csv` - CSV format for cards only
+- `.apkg` - Anki package format for decks and cards (full Anki compatibility)
+
+---
+
 ### seedData.ts
 
 **Purpose**: Seeds the database with initial dummy data on first app launch.
