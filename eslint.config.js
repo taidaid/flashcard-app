@@ -2,7 +2,7 @@
 const { FlatCompat } = require('@eslint/eslintrc');
 const js = require('@eslint/js');
 const tseslint = require('typescript-eslint');
-const path = require('path');
+const path = require('node:path');
 
 const compat = new FlatCompat({
   baseDirectory: path.resolve(__dirname),
@@ -20,6 +20,7 @@ module.exports = [
       '*.config.js',
       'jest.setup.js',
       'check-readme-updated.js',
+      '__mocks__/**',
     ],
   },
   ...compat.extends(
@@ -33,6 +34,11 @@ module.exports = [
       '@typescript-eslint': require('@typescript-eslint/eslint-plugin'),
       prettier: require('eslint-plugin-prettier'),
       sonarjs: require('eslint-plugin-sonarjs'),
+    },
+    languageOptions: {
+      parserOptions: {
+        tsconfigRootDir: path.resolve(__dirname),
+      },
     },
     rules: {
       'prettier/prettier': 'error',

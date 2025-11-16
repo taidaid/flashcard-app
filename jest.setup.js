@@ -11,6 +11,8 @@ jest.mock('expo-sqlite', () => ({
   ),
 }));
 
+// expo-document-picker is mocked in test files that need it
+
 // Silence console errors in tests unless explicitly testing them
 global.console = {
   ...console,

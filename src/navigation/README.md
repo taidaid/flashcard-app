@@ -9,6 +9,7 @@ The app uses React Navigation v7 with a native stack navigator to manage screen 
 1. **Home Screen** → List of all flashcard decks
 2. **Deck Detail Screen** → Details about a specific deck
 3. **Study Screen** → Flashcard study session for a deck
+4. **Import Screen** → File picker for importing decks or cards
 
 ## Navigation Flow
 
@@ -48,6 +49,17 @@ Study Screen
 - **Purpose**: Provides the flashcard study interface where users can review cards and mark their performance
 - **Component**: `src/screens/StudyScreen.tsx`
 
+### Import Screen
+
+- **Route Name**: `Import`
+- **Path**: `/import`
+- **Parameters**:
+  - `importType` ('decks' | 'cards'): Type of import - decks or cards
+  - `deckId` (string, optional): Required when importing cards, specifies target deck
+- **Purpose**: Provides a file picker interface for importing decks or cards from external files
+- **Component**: `src/screens/ImportScreen.tsx`
+- **Header Buttons**: Available from Home and Deck Detail screens via header button
+
 ## Type Definitions
 
 Navigation types are defined in `src/types/index.ts`:
@@ -57,10 +69,11 @@ export type RootStackParamList = {
   Home: undefined;
   DeckDetail: { deckId: string };
   Study: { deckId: string };
+  Import: { importType: 'decks' | 'cards'; deckId?: string };
 };
 ```
 
-This ensures type safety when navigating between screens. When navigating to `DeckDetail` or `Study`, you must provide a `deckId` parameter.
+This ensures type safety when navigating between screens. When navigating to `DeckDetail` or `Study`, you must provide a `deckId` parameter. When navigating to `Import`, you must provide `importType`, and `deckId` is required when `importType` is `'cards'`.
 
 ## Usage Examples
 
@@ -89,6 +102,20 @@ function MyComponent() {
 ```typescript
 const handleStartStudy = (deckId: string) => {
   navigation.navigate('Study', { deckId });
+};
+```
+
+### Navigating to Import Screen
+
+```typescript
+// From Home screen - import decks
+const handleImportDecks = () => {
+  navigation.navigate('Import', { importType: 'decks' });
+};
+
+// From Deck Detail screen - import cards
+const handleImportCards = (deckId: string) => {
+  navigation.navigate('Import', { importType: 'cards', deckId });
 };
 ```
 
@@ -138,6 +165,31 @@ Common options include:
 - `headerStyle`: Styling for the header
 - `headerTintColor`: Color for header text and buttons
 - `headerShown`: Show/hide the header (boolean)
+- `headerRight`: Component to display on the right side of the header
+
+### Header Buttons
+
+The Home and Deck Detail screens include an "Import" button in the header:
+
+```typescript
+<Stack.Screen
+  name="Home"
+  component={HomeScreen}
+  options={({ navigation }) => ({
+    title: 'Home',
+    headerRight: () => (
+      <TouchableOpacity
+        onPress={() => navigation.navigate('Import', { importType: 'decks' })}
+      >
+        <Text>Import</Text>
+      </TouchableOpacity>
+    ),
+  })}
+/>
+```
+
+- **Home Screen**: Import button navigates to Import screen with `importType: 'decks'`
+- **Deck Detail Screen**: Import button navigates to Import screen with `importType: 'cards'` and the current `deckId`
 
 ## Future Enhancements
 

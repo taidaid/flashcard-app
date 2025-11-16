@@ -37,7 +37,7 @@ export default function StudyScreen() {
   useFocusEffect(
     React.useCallback(() => {
       loadData();
-    }, [deckId, loadData])
+    }, [loadData])
   );
 
   if (loading) {

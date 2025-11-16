@@ -123,6 +123,50 @@ navigation.navigate('Study', { deckId });
 - Answer buttons (Again, Hard, Good, Easy)
 - Spaced repetition algorithm integration
 
+---
+
+### ImportScreen
+
+**File**: `ImportScreen.tsx`  
+**Route**: `Import`  
+**Parameters**: `{ importType: 'decks' | 'cards'; deckId?: string }`
+
+**Purpose**: Provides a file picker interface for importing decks or cards from external files.
+
+**Features**:
+
+- File selection using device's document picker
+- Supports importing decks (from Home screen) or cards (from Deck Detail screen)
+- Displays selected file information (name and size)
+- Shows loading states during file selection and import
+- Provides user feedback through alerts
+
+**Navigation**:
+
+```typescript
+// From Home screen - import decks
+navigation.navigate('Import', { importType: 'decks' });
+
+// From Deck Detail screen - import cards
+navigation.navigate('Import', { importType: 'cards', deckId: deckId });
+```
+
+**State Management**:
+
+- Uses `useState` for loading state and selected file
+- Handles file picker cancellation gracefully
+- Shows appropriate UI based on file selection state
+
+**Dependencies**: `expo-document-picker` for file selection
+
+**Future Enhancements**:
+
+- Actual import logic for .apkg files (Anki format)
+- Support for other file formats (JSON, CSV)
+- Import progress indicator
+- Error handling for invalid file formats
+- Preview of import data before confirming
+
 ## Screen Guidelines
 
 ### Creating New Screens

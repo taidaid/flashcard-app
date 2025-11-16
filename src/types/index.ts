@@ -22,4 +22,5 @@ export type RootStackParamList = {
   Home: undefined;
   DeckDetail: { deckId: string };
   Study: { deckId: string };
+  Import: { importType: 'decks' | 'cards'; deckId?: string };
 };

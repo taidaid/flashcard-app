@@ -110,6 +110,7 @@ export type RootStackParamList = {
   Home: undefined; // No parameters
   DeckDetail: { deckId: string }; // Requires deckId
   Study: { deckId: string }; // Requires deckId
+  Import: { importType: 'decks' | 'cards'; deckId?: string }; // Requires importType, deckId optional (required when importType is 'cards')
 };
 ```
 
@@ -132,12 +133,13 @@ export type RootStackParamList = {
   Home: undefined;
   DeckDetail: { deckId: string };
   Study: { deckId: string };
+  Import: { importType: 'decks' | 'cards'; deckId?: string };
   CreateDeck: undefined;
   EditDeck: { deckId: string };
   CreateCard: { deckId: string };
   EditCard: { cardId: string };
   Settings: undefined;
-  Import: undefined;
+  Export: { deckId?: string };
 };
 ```
 

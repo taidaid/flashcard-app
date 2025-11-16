@@ -26,7 +26,7 @@ A mobile flashcard application built with React Native (Expo) and TypeScript, de
 
 ```bash
 git clone <repository-url>
-cd anki-app
+cd flashcard-app
 ```
 
 2. Install dependencies:
@@ -66,7 +66,7 @@ npm run web
 ## Project Structure
 
 ```
-anki-app/
+flashcard-app/
 ├── src/
 │   ├── components/     # Reusable UI components (see src/components/README.md)
 │   ├── screens/        # Screen components (see src/screens/README.md)

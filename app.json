@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "anki-app",
-    "slug": "anki-app",
+    "name": "flashcard-app",
+    "slug": "flashcard-app",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",

@@ -46,7 +46,7 @@ export default function DeckDetailScreen() {
   useFocusEffect(
     React.useCallback(() => {
       loadData();
-    }, [deckId, loadData])
+    }, [loadData])
   );
 
   const handleCardPress = () => {
